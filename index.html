@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endless Runner - 10 Level Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="info-panel">
+                <div class="stat">
+                    <span class="label">Level:</span>
+                    <span class="value" id="level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Score:</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">High Score:</span>
+                    <span class="value" id="highScore">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Distance:</span>
+                    <span class="value" id="distance">0m</span>
+                </div>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="game-overlay" id="startScreen">
+            <div class="overlay-content">
+                <h1>🏃 Endless Runner</h1>
+                <h2>10 Level Challenge</h2>
+                <p>Tekan SPASI atau TAP layar untuk melompat</p>
+                <p>Hindari rintangan dan capai level 10!</p>
+                <button class="btn-primary" id="startBtn">Mulai Game</button>
+                <div class="level-info">
+                    <h3>Level Difficulty:</h3>
+                    <ul>
+                        <li>Level 1-2: Pemula (Lambat)</li>
+                        <li>Level 3-4: Mudah</li>
+                        <li>Level 5-6: Sedang</li>
+                        <li>Level 7-8: Sulit</li>
+                        <li>Level 9-10: Sangat Sulit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-overlay hidden" id="levelUpScreen">
+            <div class="overlay-content">
+                <h1>🎉 Level Naik!</h1>
+                <h2 id="levelUpText">Level 2</h2>
+                <p id="levelUpMessage">Kecepatan meningkat!</p>
+                <button class="btn-primary" id="continueBtn">Lanjutkan</button>
+            </div>
+        </div>
+
+        <div class="game-overlay hidden" id="gameOverScreen">
+            <div class="overlay-content">
+                <h1>💥 Game Over!</h1>
+                <h2>Level: <span id="finalLevel">1</span></h2>
+                <p>Score: <span id="finalScore">0</span></p>
+                <p>Distance: <span id="finalDistance">0m</span></p>
+                <p class="high-score-message hidden" id="newHighScore">🏆 New High Score!</p>
+                <button class="btn-primary" id="restartBtn">Main Lagi</button>
+            </div>
+        </div>
+
+        <div class="game-overlay hidden" id="victoryScreen">
+            <div class="overlay-content">
+                <h1>🏆 Selamat!</h1>
+                <h2>Anda Menyelesaikan Semua 10 Level!</h2>
+                <p>Final Score: <span id="victoryScore">0</span></p>
+                <p>Total Distance: <span id="victoryDistance">0m</span></p>
+                <button class="btn-primary" id="playAgainBtn">Main Lagi</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="mobile-controls" id="mobileControls">
+                <button class="jump-btn" id="jumpBtn">JUMP</button>
+            </div>
+            <div class="keyboard-hint">
+                <p>Keyboard: SPASI atau ↑ untuk melompat</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
